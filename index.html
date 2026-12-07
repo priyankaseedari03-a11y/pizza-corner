@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Priya Pizza Corner</title>
     <link rel="stylesheet" href="style.css">
+    <script src="checkout.js" defer></script>
 </head>
 <body>
 
@@ -63,6 +64,22 @@
     </div>
 </section>
 
+<section class="checkout" id="checkout" aria-labelledby="checkout-title" hidden>
+    <h2 id="checkout-title">Your Order</h2>
+    <ul id="order-items"></ul>
+    <p id="order-total" class="order-total"></p>
+
+    <label for="payment">Payment method</label>
+    <select id="payment" name="payment" required>
+        <option value="">Choose a payment method</option>
+        <option>Google Pay</option>
+        <option>PhonePe</option>
+        <option>Cash on Delivery</option>
+    </select>
+    <p id="payment-summary" role="status" aria-live="polite" hidden></p>
+    <button id="confirm-order" type="button" disabled>Confirm order</button>
+</section>
+
 <section class="about" id="about">
     <h2>About Us</h2>
 
@@ -113,6 +130,13 @@
     <p>© 2026 Priya Pizza Corner | All Rights Reserved</p>
 
 </footer>
+
+<dialog id="order-confirmation" aria-labelledby="confirmation-title">
+    <h2 id="confirmation-title">Order preview confirmed</h2>
+    <p id="confirmation-details"></p>
+    <p>No payment was processed and the order was not sent to the kitchen.</p>
+    <form method="dialog"><button>Done</button></form>
+</dialog>
 
 </body>
 </html>
